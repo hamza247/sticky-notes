@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    All Notes
+{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h2>All Sticky Notes</h2>
+
+    <a class="button" href="{% url 'note_create' %}">
+        + Add New Note
+    </a>
+</section>
+
+<section class="notes-grid">
+
+    {% for note in notes %}
+        <article class="note-card">
+            <h3>
+                <a href="{% url 'note_detail' note.pk %}">
+                    {{ note.title }}
+                </a>
+            </h3>
+
+            <p>{{ note.content|truncatewords:25 }}</p>
+
+            <small>Created: {{ note.created_at }}</small>
+
+            <div class="card-actions">
+                <a href="{% url 'note_update' note.pk %}">Edit</a>
+                <a href="{% url 'note_delete' note.pk %}">Delete</a>
+            </div>
+        </article>
+    {% empty %}
+        <p>No notes have been created yet.</p>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

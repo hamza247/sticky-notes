@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ note.title }}
+{% endblock %}
+
+{% block content %}
+
+<article class="note-detail">
+    <h2>{{ note.title }}</h2>
+
+    <p>{{ note.content }}</p>
+
+    <small>Created: {{ note.created_at }}</small>
+
+    <div class="actions">
+        <a class="button" href="{% url 'note_update' note.pk %}">
+            Edit Note
+        </a>
+
+        <a class="button danger" href="{% url 'note_delete' note.pk %}">
+            Delete Note
+        </a>
+
+        <a class="button secondary" href="{% url 'note_list' %}">
+            Back to Notes
+        </a>
+    </div>
+</article>
+
+{% endblock %}
